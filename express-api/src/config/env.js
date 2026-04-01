@@ -21,6 +21,9 @@ CLOUDFLARE_ZONE_ID: z.string().optional(),
 // Domain Verification Settings (optional - has defaults)
 DOMAIN_VERIFICATION_RECORD_PREFIX: z.string().default('_db-backup-verify'),
 DOMAIN_VERIFICATION_TOKEN_PREFIX: z.string().default('db-backup-verify'),
+
+JWA_ACCOUNT_NUMBER: z.string().min(1, 'JWA_ACCOUNT_NUMBER is required'),
+JWA_AKI_KEY: z.string().min(20, 'JWA_AKI_KEY is required'),
 });
 
 function validateEnv() {

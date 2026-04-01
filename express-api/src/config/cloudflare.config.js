@@ -21,9 +21,14 @@ const testConnection = async () => {
   }
 
   try {
-    // Test connection by verifying the token
-    await cloudflareClient.user.get();
-    logger.success('Cloudflare client initialized successfully');
+    // Test connection by verifying token validity
+    // Using tokens/verify endpoint which only requires token authentication
+    const response = await cloudflareClient.user.tokens.verify();
+    if (response.status === 'active') {
+      logger.success('Cloudflare client initialized successfully (token verified)');
+    } else {
+      logger.warn(`Cloudflare token status: ${response.status}`);
+    }
   } catch (error) {
     logger.warn('Cloudflare client initialization failed:', error.message);
     logger.warn('Automatic TXT record creation will not be available. Manual verification workflow only.');
